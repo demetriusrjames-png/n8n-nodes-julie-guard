@@ -1,0 +1,51 @@
+{
+  "author": { "email": "demetriusrjames@gmail.com", "name": "Demetrius James" },
+  "bugs": {
+    "url": "https://github.com/demetriusrjames-png/n8n-nodes-julie-guard/issues"
+  },
+  "description": "Julie Security Network node for n8n: audit a token contract, run a honeypot check, and read quarantine status before trading, listing, or routing. 10 free checks per day, then $0.01 via x402. No autopay, no wallet, no private keys.",
+  "devDependencies": {
+    "@n8n/node-cli": ">=0.23.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.0.0"
+  },
+  "engines": { "node": ">=20" },
+  "files": ["dist"],
+  "homepage": "https://juliesecuritynetwork.com",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "julie-security-network",
+    "honeypot",
+    "token-safety",
+    "smart-contract-audit",
+    "quarantine",
+    "x402",
+    "base",
+    "web3-security"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "n8n": {
+    "credentials": ["dist/credentials/JulieGuardApi.credentials.js"],
+    "n8nNodesApiVersion": 1,
+    "nodes": ["dist/nodes/JulieGuard/JulieGuard.node.js"],
+    "strict": true
+  },
+  "name": "n8n-nodes-julie-guard",
+  "peerDependencies": { "n8n-workflow": "*" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/demetriusrjames-png/n8n-nodes-julie-guard.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "test": "npm run build && node test/mock.test.js"
+  },
+  "version": "0.1.0"
+}
