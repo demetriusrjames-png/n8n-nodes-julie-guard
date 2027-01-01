@@ -1,0 +1,29 @@
+name: Publish to npm
+on:
+  push:
+    tags:
+      - '*.*.*'
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      # Provenance publish required for n8n verified community nodes.
+      # Auth: npm Trusted Publisher (GitHub Actions, workflow publish.yml)
+      # configured in the package settings on npmjs.com, or an NPM_TOKEN
+      # granular access token stored as a repository Actions secret for
+      # the first release.
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
